@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071522">
+  <meta name="description" content="An interactive, self-guided IGCSE Computer Science lesson on sensors, ADCs, microprocessors, actuators, feedback loops and robot characteristics.">
+  <title>Control Lab — Learn by Experimenting</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Control Lab home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>CONTROL<span class="brand-light">LAB</span></span>
+      </a>
+      <div class="topbar-meta"><span>IGCSE COMPUTER SCIENCE</span><b>0478</b><span class="local-pill"><i></i> RUNNING LOCALLY</span></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> CHAPTER 6 · AUTOMATED SYSTEMS & ROBOTICS</div>
+          <h1>Don't just memorise it.<br><em>Make the system work.</em></h1>
+          <p>Learn what each component does, experiment with a live control system, and discover what makes a machine a robot. Every activity explains <strong>why</strong> the result happens.</p>
+          <div class="hero-actions"><button class="btn btn-primary" data-go="lesson">Start the guided lesson <b>→</b></button><span class="hero-note">About 12–15 minutes · No internet needed</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a sensor-to-actuator control system">
+          <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+          <div class="art-core"><span>CONTROL</span><b>↻</b><small>FEEDBACK</small></div>
+          <div class="art-node node-one"><b>◉</b><span>SENSOR</span></div>
+          <div class="art-node node-two"><b>▦</b><span>PROCESS</span></div>
+          <div class="art-node node-three"><b>⚙</b><span>ACT</span></div>
+          <svg class="art-lines" viewBox="0 0 420 300" aria-hidden="true"><path d="M74 88 Q165 12 215 100 T350 90"/><path d="M350 90 Q420 230 215 245 T74 88"/></svg>
+        </div>
+        <div class="hero-bottom"><span>MISSION 01 / SMART GREENHOUSE</span><span>LEARN → EXPERIMENT → EXPLAIN</span></div>
+      </section>
+
+      <nav class="main-nav" aria-label="Learning sections" role="tablist">
+        <button class="nav-tab active" data-tab="lesson" role="tab" aria-selected="true"><span>01</span> Guided lesson <b>↗</b></button>
+        <button class="nav-tab" data-tab="simulator" role="tab" aria-selected="false"><span>02</span> Control simulator <b>↗</b></button>
+        <button class="nav-tab" data-tab="challenge" role="tab" aria-selected="false"><span>03</span> Challenge room <b>↗</b></button>
+        <button class="nav-tab" data-tab="robot" role="tab" aria-selected="false"><span>04</span> Robot lab <b>↗</b></button>
+      </nav>
+
+      <!-- GUIDED LESSON -->
+      <section class="tab-panel active" id="tab-lesson" role="tabpanel">
+        <div class="section-head"><div><div class="eyebrow">START HERE <span></span> 4 SHORT LESSONS</div><h2>Follow the <em>signal.</em></h2><p>Go through the steps in order. Each one introduces a component, explains its job and checks that you understand it.</p></div><div class="progress-box"><div><span>LESSON PROGRESS</span><b id="lesson-progress-text">0 / 4 complete</b></div><div class="progress-track"><i id="lesson-progress-bar"></i></div></div></div>
+        <div class="lesson-layout">
+          <aside class="lesson-steps" aria-label="Lesson steps">
+            <button class="lesson-step active" data-lesson="0"><span class="step-num">01</span><span><b>The sensor</b><small>Detect the world</small></span><i>→</i></button>
+            <button class="lesson-step" data-lesson="1"><span class="step-num">02</span><span><b>The ADC</b><small>Translate the signal</small></span><i>→</i></button>
+            <button class="lesson-step" data-lesson="2"><span class="step-num">03</span><span><b>Processor & actuator</b><small>Decide and act</small></span><i>→</i></button>
+            <button class="lesson-step" data-lesson="3"><span class="step-num">04</span><span><b>The feedback loop</b><small>Measure again</small></span><i>→</i></button>
+          </aside>
+          <article class="panel lesson-card" aria-live="polite">
+            <div class="lesson-card-top"><span class="lesson-kicker" id="lesson-kicker">COMPONENT 01 / INPUT</span><span class="lesson-duration" id="lesson-duration">2 MIN</span></div>
+            <div class="lesson-illustration" id="lesson-illustration"><div class="lesson-symbol">◉</div><div class="illustration-pulse"></div></div>
+            <h3 id="lesson-title">A sensor gives the system information.</h3>
+            <p class="lesson-lead" id="lesson-lead">An automated system cannot respond to its surroundings unless it can detect what is happening.</p>
+            <div class="lesson-explain" id="lesson-explain"></div>
+            <div class="lesson-example" id="lesson-example"><b>IN THE GREENHOUSE</b><span>A soil-moisture sensor measures how wet the soil is.</span></div>
+            <div class="lesson-check" id="lesson-check">
+              <div class="check-label">QUICK CHECK</div><p id="lesson-question">Which statement best describes a sensor?</p>
+              <div class="check-options" id="lesson-options"></div>
+              <div class="inline-feedback" id="lesson-feedback" hidden aria-live="polite"></div>
+            </div>
+            <div class="lesson-controls"><button class="btn btn-quiet" id="lesson-prev" disabled>← Previous</button><button class="btn btn-primary" id="lesson-next" disabled>Answer the quick check to continue →</button></div>
+          </article>
+        </div>
+        <div class="takeaway-strip"><span class="takeaway-icon">✦</span><div><b>Keep the whole process in mind</b><p>Sensor = detects. ADC = converts analogue to digital. Microprocessor = processes and decides. Actuator = carries out the physical action. Feedback = measures the result and informs the next decision.</p></div></div>
+      </section>
+
+      <!-- SIMULATOR -->
+      <section class="tab-panel" id="tab-simulator" role="tabpanel" hidden>
+        <div class="section-head"><div><div class="eyebrow">MISSION 01 <span></span> CLOSED-LOOP CONTROL</div><h2>Operate the <em>greenhouse.</em></h2><p>Change the soil, run the system one stage at a time, and read the explanation for every decision.</p></div><span class="status-pill" id="system-status"><i></i> SYSTEM STANDBY</span></div>
+        <div class="sim-grid">
+          <div class="sim-main">
+            <article class="panel environment-panel">
+              <div class="panel-title"><div><span class="panel-kicker">01 / THE ENVIRONMENT</span><h3>Soil moisture</h3><p>The real condition in the greenhouse. The sensor does not automatically know this value; it must measure it.</p></div><span class="live-tag">LIVE MODEL</span></div>
+              <div class="moisture-row"><div><div class="big-value"><span id="moisture-value">25</span><small>%</small></div><div id="moisture-state" class="value-caption low">BELOW THE TARGET</div></div><div class="soil-visual" aria-hidden="true"><div class="soil-plant">🌱</div><div class="soil-bed"><i id="soil-fill"></i></div><small>SIMULATED SOIL</small></div></div>
+              <div class="range-block"><label for="moisture-slider"><span><b>Environmental moisture</b><output id="moisture-output">25%</output></span><input id="moisture-slider" type="range" min="0" max="100" step="1" value="25"><small>Move this slider to change the actual soil condition.</small></label><label for="target-slider"><span><b>Programmed target</b><output id="target-output">40%</output></span><input id="target-slider" type="range" min="10" max="90" step="1" value="40"><small>This threshold is stored in the control program.</small></label></div>
+            </article>
+
+            <article class="panel pipeline-panel">
+              <div class="panel-title"><div><span class="panel-kicker">02 / THE CONTROL SYSTEM</span><h3>Follow the information</h3><p>Select any component to see what it does. Run the stages in order to operate the system.</p></div><span class="tiny-label">INPUT → OUTPUT</span></div>
+              <div class="pipeline" id="pipeline">
+                <button class="pipeline-node" data-component="sensor"><span class="node-icon">◉</span><b>Sensor</b><small>MEASURE</small><i id="node-state-sensor">Waiting</i></button><span class="pipe-arrow">›</span>
+                <button class="pipeline-node" data-component="adc"><span class="node-icon">∿</span><b>ADC</b><small>CONVERT</small><i id="node-state-adc">Waiting</i></button><span class="pipe-arrow">›</span>
+                <button class="pipeline-node" data-component="cpu"><span class="node-icon">▦</span><b>Microprocessor</b><small>DECIDE</small><i id="node-state-cpu">Waiting</i></button><span class="pipe-arrow">›</span>
+                <button class="pipeline-node" data-component="actuator"><span class="node-icon">⚙</span><b>Actuator</b><small>ACT</small><i id="node-state-actuator">Waiting</i></button>
+              </div>
+              <div class="component-explainer" id="component-explainer"><span class="explainer-icon">◎</span><div><b id="explainer-title">Start with the sensor</b><p id="explainer-text">The sensor measures the current soil moisture and produces an electrical signal. Select a component above or run the first step.</p></div></div>
+              <div class="feedback-rail"><div class="feedback-loop-icon">↶</div><div><b>THE FEEDBACK PATH</b><p>After the actuator changes the soil, a new sensor reading is taken. The new measurement is fed back to the processor.</p></div><span id="feedback-mode-label">CONNECTED</span></div>
+            </article>
+
+            <article class="panel data-panel">
+              <div class="panel-title"><div><span class="panel-kicker">03 / WHAT THE COMPUTER SEES</span><h3>Signal and data readout</h3><p>Follow the measurement from a physical signal to a binary number.</p></div><span class="tiny-label">ILLUSTRATIVE VALUES</span></div>
+              <div class="data-grid">
+                <div class="data-cell"><span id="voltage-label">ANALOGUE VOLTAGE</span><b id="voltage-value">1.250 <small>V</small></b><p>Sensor output · 0–5 V</p></div>
+                <div class="data-cell"><span id="adc-label">ADC DIGITAL VALUE</span><b id="adc-value">256 <small>/ 1023</small></b><p>10-bit resolution</p><code id="binary-value">0100000000</code></div>
+                <div class="data-cell"><span>PROCESSOR COMPARISON</span><b id="decision-value">Not yet checked</b><p id="decision-detail">Measured value compared with target</p></div>
+                <div class="data-cell"><span>ACTUATOR</span><b id="pump-value">Standby</b><p id="pump-detail">Waiting for a control signal</p></div>
+              </div>
+              <div class="formula-note"><b>Why is there an ADC?</b><span>The microprocessor in this model processes digital data, so the analogue sensor voltage must be converted first. For this illustrative 10-bit ADC: digital value ≈ (input voltage ÷ 5 V) × 1023. Example: (1.25 ÷ 5) × 1023 ≈ 256. A digital-output sensor bypasses this conversion stage.</span></div>
+            </article>
+
+            <article class="panel graph-panel"><div class="panel-title"><div><span class="panel-kicker">04 / OBSERVE THE RESULT</span><h3>Moisture history</h3><p>See how each watering action changes the environment relative to the target.</p></div><button class="text-button" id="clear-history">Clear history</button></div><div class="chart-wrap"><svg id="history-chart" viewBox="0 0 660 210" role="img" aria-label="Graph showing soil moisture over control cycles"><line x1="48" y1="20" x2="48" y2="176" class="chart-axis"/><line x1="48" y1="176" x2="640" y2="176" class="chart-axis"/><g id="chart-grid"></g><line id="target-line" x1="48" y1="113.6" x2="640" y2="113.6" class="target-line"/><text id="target-chart-label" x="635" y="108" text-anchor="end" class="target-chart-text">TARGET 40%</text><polyline id="history-line" points="48,137" class="history-line"/><g id="history-points"></g></svg><div class="chart-legend"><span><i></i> Actual moisture</span><span><i></i> Programmed target</span></div></div></article>
+          </div>
+          <aside class="sim-aside">
+            <article class="panel operator-panel"><span class="panel-kicker">OPERATOR CONSOLE</span><h3>Run the system</h3><p>Choose <b>one step</b> to inspect the stages, or run the complete feedback loop automatically.</p><button class="btn btn-primary full" id="step-button">Run next step →</button><button class="btn btn-green full" id="auto-button">↻ Run automatic feedback</button><button class="btn btn-outline full" id="disturb-button">↓ Dry the soil (-12%)</button><button class="btn btn-quiet full" id="reset-button">↺ Reset experiment</button><div class="console-message" id="console-message" aria-live="polite">Ready. Click “Run next step” to begin with the sensor.</div><div class="toggle-row"><div><b>Feedback connection</b><small>Disconnect it to compare open-loop control.</small></div><label class="switch"><input type="checkbox" id="feedback-toggle" checked><span></span></label></div><div class="toggle-row"><div><b>Sensor output</b><small>Choose the type of signal produced.</small></div><select id="signal-type" aria-label="Sensor output type"><option value="analog">Analogue</option><option value="digital">Digital</option></select></div></article>
+            <article class="panel event-panel"><div class="panel-title"><div><span class="panel-kicker">EVENT STREAM</span><h3>What just happened?</h3></div><span class="live-dot">●</span></div><div class="event-log" id="event-log" aria-live="polite"><p><time>00:00</time> System initialised.</p><p><time>00:00</time> Target threshold set to 40%.</p><p><time>00:00</time> Waiting for a sensor reading.</p></div></article>
+            <article class="panel learn-panel"><span class="learn-star">✦</span><h3>Think like a computer scientist</h3><p id="think-prompt">Before you run the system: why can't the microprocessor simply use the sensor's analogue voltage directly in this example?</p><button class="text-button" id="think-reveal">Reveal explanation +</button><p class="think-answer" id="think-answer" hidden>The example uses a microprocessor that processes digital data. The ADC converts the continuously varying analogue voltage into a binary number that the processor can interpret.</p></article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CHALLENGE -->
+      <section class="tab-panel" id="tab-challenge" role="tabpanel" hidden>
+        <div class="section-head"><div><div class="eyebrow">MISSION 02 <span></span> APPLY YOUR KNOWLEDGE</div><h2>Challenge <em>room.</em></h2><p>These are not definition-only questions. Predict what a system will do, identify faults and justify your decisions.</p></div><span class="status-pill">8 CHECKPOINTS</span></div>
+        <div class="challenge-layout"><article class="panel quiz-panel"><div class="quiz-top"><span id="quiz-category">SIGNAL CONVERSION</span><b id="quiz-count">QUESTION 1 / 8</b></div><div class="quiz-progress"><i id="quiz-progress-bar"></i></div><h3 id="quiz-question">Loading question…</h3><p class="quiz-context" id="quiz-context"></p><div class="quiz-options" id="quiz-options"></div><div class="quiz-feedback" id="quiz-feedback" hidden aria-live="polite"></div><div class="quiz-controls" id="quiz-controls"><button class="btn btn-quiet" id="hint-button">Show a hint</button><button class="btn btn-primary" id="quiz-next" disabled>Submit an answer first</button></div><div class="hint-box" id="hint-box" hidden></div><div class="quiz-result" id="quiz-result" hidden><div class="result-medal">🏁</div><span class="panel-kicker">MISSION RESULTS</span><h3 id="result-title">Completed</h3><p id="result-summary"></p><button class="btn btn-primary" id="quiz-retry">Try the challenge again</button></div></article>
+          <aside class="panel quiz-side"><span class="panel-kicker">YOUR PERFORMANCE</span><div class="score-number"><b id="quiz-score">0</b><small> / 8</small></div><p>Correct answers</p><div class="score-bars" id="score-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="side-divider"></div><h3>What this tests</h3><ul><li>Why an ADC is used</li><li>How the processor makes a decision</li><li>What an actuator physically does</li><li>Open-loop vs closed-loop control</li><li>The three characteristics of a robot</li></ul><div class="exam-tip"><b>Exam technique</b><p>For “describe” questions, name the component and state its function. For “explain” questions, add how or why that function affects the system.</p></div></aside></div>
+        <article class="panel sequence-panel"><div class="sequence-copy"><span class="panel-kicker">BONUS TASK / BUILD THE SYSTEM</span><h3>Put the control sequence in order.</h3><p>Use the arrows to arrange the four stages. Think about where the measurement is made, where it is converted, where the decision is taken and where physical action occurs.</p><button class="btn btn-outline" id="sequence-check">Check my sequence</button><div id="sequence-feedback" class="sequence-feedback" hidden aria-live="polite"></div></div><div class="sequence-list" id="sequence-list"></div></article>
+      </section>
+
+      <!-- ROBOT LAB -->
+      <section class="tab-panel" id="tab-robot" role="tabpanel" hidden>
+        <div class="section-head"><div><div class="eyebrow">MISSION 03 <span></span> ROBOTICS SYSTEM DESIGN</div><h2>What makes it a <em>robot?</em></h2><p>Explore the three characteristics. Select a highlighted part of the schematic or use the labels below.</p></div><span class="status-pill">3 CORE CHARACTERISTICS</span></div>
+        <div class="robot-layout"><article class="panel robot-visual-panel"><div class="panel-title"><div><span class="panel-kicker">INTERACTIVE SCHEMATIC</span><h3>Industrial robotic arm</h3><p>Click a coloured part to inspect the characteristic it represents.</p></div><span class="tiny-label">NOT TO SCALE</span></div>
+            <svg class="robot-svg" viewBox="0 0 560 390" role="img" aria-label="A robotic arm with selectable mechanical structure, electrical components and program controller">
+              <defs><linearGradient id="armMetal" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a4eee3"/><stop offset=".55" stop-color="#299c9d"/><stop offset="1" stop-color="#145269"/></linearGradient><linearGradient id="armDark" x1="0" x2="1"><stop stop-color="#385b72"/><stop offset="1" stop-color="#172e43"/></linearGradient></defs>
+              <g class="robot-svg-part selected" data-part="mechanical" tabindex="0" role="button" aria-label="Mechanical structure: arm links, joints and gripper"><path d="M140 321H380L355 353H165Z" fill="url(#armDark)" stroke="#5e879a" stroke-width="2"/><path d="M194 319V279H342V319" fill="#23485b" stroke="#5d95a7" stroke-width="3"/><path d="M235 280L235 228L173 174L215 122L317 171L286 228L286 280" fill="url(#armMetal)" stroke="#a1e9df" stroke-width="2"/><path d="M215 122L203 75L247 41L310 76L317 171" fill="url(#armMetal)" stroke="#a1e9df" stroke-width="2"/><path d="M247 41L256 20L294 12L326 34L310 76" fill="url(#armDark)" stroke="#77c3c9" stroke-width="2"/><path d="M326 34L366 24L380 41L350 62M366 24L399 12M380 41L412 54" fill="none" stroke="#f1bb68" stroke-width="9" stroke-linecap="round"/><circle cx="257" cy="253" r="22" fill="#142b3c" stroke="#a0f0e3" stroke-width="5"/><circle cx="257" cy="253" r="7" fill="#f4bc62"/><circle cx="193" cy="167" r="19" fill="#142b3c" stroke="#a0f0e3" stroke-width="5"/><circle cx="193" cy="167" r="7" fill="#f4bc62"/><circle cx="250" cy="61" r="16" fill="#142b3c" stroke="#a0f0e3" stroke-width="4"/><circle cx="250" cy="61" r="6" fill="#f4bc62"/></g>
+              <g class="robot-svg-part" data-part="electrical" tabindex="0" role="button" aria-label="Electrical components: controller board, wiring, sensors and motors"><rect x="160" y="284" width="93" height="33" rx="5" fill="#153b4a" stroke="#34d6bf" stroke-width="2"/><path d="M170 293h15v13h-15zm22 0h15v13h-15zm22 0h15v13h-15z" fill="#34d6bf"/><path d="M210 284Q211 265 245 253M246 284Q291 266 275 253" fill="none" stroke="#34d6bf" stroke-width="2" stroke-dasharray="5 4"/><circle cx="405" cy="88" r="9" fill="#34d6bf" stroke="#b4fff2" stroke-width="2"/><path d="M405 97L369 133" stroke="#34d6bf" stroke-width="2" stroke-dasharray="4 3"/></g>
+              <g class="robot-svg-part" data-part="programmable" tabindex="0" role="button" aria-label="Programmable controller containing a stored sequence of instructions"><rect x="375" y="142" width="142" height="94" rx="10" fill="#102c40" stroke="#63aef2" stroke-width="2"/><rect x="387" y="154" width="118" height="56" rx="5" fill="#071a2a"/><text x="446" y="176" text-anchor="middle" font-size="11" fill="#69d4ee" font-family="monospace">PROGRAM</text><text x="446" y="193" text-anchor="middle" font-size="9" fill="#a2c9d5" font-family="monospace">PICK → LIFT → PLACE</text><circle cx="391" cy="222" r="3" fill="#34d399"/><circle cx="403" cy="222" r="3" fill="#fbbf24"/><path d="M375 185H340L322 164" fill="none" stroke="#63aef2" stroke-width="2" stroke-dasharray="5 4"/></g>
+              <g font-family="monospace" font-size="11" font-weight="bold"><path d="M190 164L76 123H18" stroke="#f0bc68" fill="none"/><text x="18" y="111" fill="#f0bc68">JOINTS / LINKS</text><path d="M205 300L91 348H18" stroke="#34d6bf" fill="none"/><text x="18" y="366" fill="#34d6bf">CIRCUITRY</text><path d="M514 154L542 112" stroke="#63aef2" fill="none"/><text x="542" y="101" text-anchor="end" fill="#63aef2">PROGRAM</text></g>
+            </svg>
+            <div class="robot-legend"><button class="legend-button selected" data-part-button="mechanical"><i class="legend-dot mech"></i> Mechanical</button><button class="legend-button" data-part-button="electrical"><i class="legend-dot elec"></i> Electrical</button><button class="legend-button" data-part-button="programmable"><i class="legend-dot prog"></i> Programmable</button></div>
+          </article><aside class="panel robot-inspector"><span class="panel-kicker">COMPONENT INSPECTOR</span><div class="detail-count" id="robot-count">01 / 03</div><div class="detail-icon" id="robot-icon">⚙</div><h3 id="robot-title">Mechanical structure</h3><p id="robot-description">A robot needs a physical framework that supports its components and allows it to move or manipulate objects.</p><div class="detail-examples"><span>EXAMPLES</span><b id="robot-examples">Chassis · joints · gears · links · gripper</b></div><div class="why-box"><b>WHY IS IT NECESSARY?</b><p id="robot-why">It provides the physical structure through which the robot performs tasks.</p></div><div class="inspector-buttons"><button class="btn btn-quiet" id="robot-prev" disabled>← Previous</button><button class="btn btn-outline" id="robot-next">Next →</button></div></aside></div>
+        <article class="panel robot-application"><div><span class="panel-kicker">APPLY THE THREE CHARACTERISTICS</span><h3>Would you classify this as a robot?</h3><p>A machine has wheels, sensors and electric motors. It moves when a person presses a switch, but it cannot execute a stored program. What is missing?</p></div><div class="application-actions"><button class="btn btn-outline" id="robot-answer-wrong">It has all three characteristics</button><button class="btn btn-primary" id="robot-answer-right">Programmability is missing</button></div><div class="application-feedback" id="robot-application-feedback" hidden aria-live="polite"></div></article>
+        <article class="panel robot-build"><div><span class="panel-kicker">DESIGN YOUR OWN ROBOT</span><h3>Three-part design checklist</h3><p>Select each feature your design includes. A complete design needs all three categories.</p></div><div class="build-checks"><label><input type="checkbox" class="build-check"> <span><b>Mechanical framework</b><small>Frame, links, wheels, joints or gripper</small></span></label><label><input type="checkbox" class="build-check"> <span><b>Electrical system</b><small>Power, sensors, control circuitry and actuators</small></span></label><label><input type="checkbox" class="build-check"> <span><b>Programmability</b><small>Stored instructions that determine its actions</small></span></label></div><div class="build-result" id="build-result" aria-live="polite">Your design is incomplete. Select the three categories to complete the checklist.</div></article>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="footer-brand"><span class="brand-mark small"><i></i><i></i><i></i><i></i></span> CONTROL LAB</div><span>BUILT TO TEACH · CHAPTER 6</span><span>LOCAL EDITION <b>v2.0</b></span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
